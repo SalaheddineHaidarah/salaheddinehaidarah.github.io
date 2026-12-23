@@ -133,9 +133,53 @@
         <div class="section-head"><div><div class="eyebrow">Selected work</div><h2 id="projects-title">Proof through projects.</h2><p>Detection labs, cloud foundations, and working applications. Open a case study to explore the implementation and context.</p></div></div>
         <div class="project-toolbar">
           <div class="filters" role="group" aria-label="Filter projects"><button class="filter" type="button" data-filter="all" aria-pressed="true">All</button><button class="filter" type="button" data-filter="security" aria-pressed="false">Security</button><button class="filter" type="button" data-filter="cloud" aria-pressed="false">Cloud</button><button class="filter" type="button" data-filter="software" aria-pressed="false">Software</button></div>
-          <span class="project-count" id="project-count" role="status" aria-live="polite">4 projects</span>
+          <span class="project-count" id="project-count" role="status" aria-live="polite">8 projects</span>
         </div>
         <div class="project-grid">
+          <article class="project-card" data-category="security" aria-labelledby="siem-title">
+            <div class="project-meta"><span class="category">Security</span><span>SIEM &amp; Detection · Dec 2026</span></div>
+            <h3 id="siem-title">Centralized SIEM, Sysmon &amp; Snort IDS</h3>
+            <p class="description">Centralized Ubuntu rsyslog collector ingesting Windows Sysmon JSON telemetry and 6 custom Snort 2.9 signatures with UTC attack correlation.</p>
+            <div class="tag-list" aria-label="Technologies"><span>rsyslog</span><span>Snort 2.9</span><span>Sysmon</span><span>jq</span><span>PowerShell</span></div>
+            <div class="project-links"><a class="text-link" href="https://github.com/SalaheddineHaidarah/siem-centralized-logging-snort-sysmon" target="_blank" rel="noopener noreferrer">Source repository</a></div>
+            <details id="siem-lab" open><summary>Read case study</summary><div class="case-content">
+              <h4>Architecture</h4><p>Host-only SOC lab routing TCP/UDP 514 logs into dynamic host/program files and a dedicated JSON Sysmon stream, alongside LOG_LOCAL5 Snort alert isolation.</p>
+              <h4>Detection &amp; Correlation</h4><ul><li>Authored 6 Snort rules (ICMP, SYN scan, SSH brute force, HTTP <code>cmd=</code> webshell, PowerShell <code>.ps1</code> download, <code>sqlmap</code>) with <code>threshold.conf</code> rate limiting.</li><li>Correlated 8 simulated attack steps in UTC across <code>auth.log</code>, <code>snort.log</code>, HTTP logs, and Sysmon EID 1, 3, 11, and 22.</li></ul>
+            </div></details>
+          </article>
+          <article class="project-card" data-category="security" aria-labelledby="dfir-title">
+            <div class="project-meta"><span class="category">Security</span><span>DFIR · Nov–Dec 2026</span></div>
+            <h3 id="dfir-title">Windows 10 DFIR &amp; Memory Forensics</h3>
+            <p class="description">Standards-aligned (NIST SP 800-86 / ISO 27037) live RAM &amp; pagefile acquisition, Atomic Red Team MITRE ATT&amp;CK trials, and Volatility 3 triage.</p>
+            <div class="tag-list" aria-label="Technologies"><span>Volatility 3</span><span>FTK Imager</span><span>MITRE ATT&amp;CK</span><span>SHA-256</span></div>
+            <div class="project-links"><a class="text-link" href="https://github.com/SalaheddineHaidarah/windows-dfir-memory-forensics" target="_blank" rel="noopener noreferrer">Source repository</a></div>
+            <details id="dfir-ram" open><summary>Read case study</summary><div class="case-content">
+              <h4>Methodology</h4><p>Followed RFC 3227 order of volatility to capture 6.50 GiB RAM and 1.625 GiB pagefile with cross-verified SHA-256 chain of custody.</p>
+              <h4>Analysis</h4><ul><li>Correlated Event ID 4688 CLI auditing with <code>windows.pslist</code> to calibrate UTC timeline offset.</li><li>Executed <code>windows.netscan</code> and full CSV <code>windows.malware.malfind</code> (35 RWX regions across 8 PIDs), separating FTK observer artifacts from investigation leads.</li></ul>
+            </div></details>
+          </article>
+          <article class="project-card" data-category="security" aria-labelledby="pentest-title">
+            <div class="project-meta"><span class="category">Security</span><span>Pentest · Dec 2026</span></div>
+            <h3 id="pentest-title">Black-Box Pentest — Stapler VM</h3>
+            <p class="description">Four-phase black-box assessment (recon, enumeration, manual validation, CVSS v3.1 reporting) with objective remediation verification commands.</p>
+            <div class="tag-list" aria-label="Technologies"><span>Nmap</span><span>enum4linux</span><span>smbclient</span><span>CVSS v3.1</span></div>
+            <div class="project-links"><a class="text-link" href="https://github.com/SalaheddineHaidarah/blackbox-pentest-stapler" target="_blank" rel="noopener noreferrer">Source repository</a></div>
+            <details id="pentest-stapler" open><summary>Read case study</summary><div class="case-content">
+              <h4>Findings</h4><p>Documented 7 findings (2 High, 2 Medium, 2 Low, 1 Info), led by unauthenticated SMB read access on backup shares (<code>kathy</code>) and anonymous write access on <code>tmp</code>.</p>
+              <h4>Remediation</h4><ul><li>Prioritized P1–P4 hardening matrix covering Samba authentication, anonymous FTP removal, MySQL bind restriction, and mandatory SMB signing.</li></ul>
+            </div></details>
+          </article>
+          <article class="project-card" data-category="cloud" aria-labelledby="iot-title">
+            <div class="project-meta"><span class="category">Cloud</span><span>IoT &amp; Networks · Dec 2026</span></div>
+            <h3 id="iot-title">IoT Smart Home &amp; Clinic MQTT Lab</h3>
+            <p class="description">Cisco Packet Tracer topologies featuring WPA2-PSK/AES Wi-Fi, 4 automated IoT safety rules, authenticated MQTT pub/sub, and MQTTS/TLS hardening.</p>
+            <div class="tag-list" aria-label="Technologies"><span>MQTT</span><span>Cisco PT</span><span>WPA2-AES</span><span>MQTTS / TLS</span></div>
+            <div class="project-links"><a class="text-link" href="https://github.com/SalaheddineHaidarah/iot-mqtt-smart-home-lab" target="_blank" rel="noopener noreferrer">Source repository</a></div>
+            <details id="iot-mqtt" open><summary>Read case study</summary><div class="case-content">
+              <h4>Implementation</h4><p>Built Smart Home and Smart Clinic Packet Tracer topologies with authenticated MQTT broker (1883), bidirectional command/state messaging, and <code>maison/#</code> wildcard supervision.</p>
+              <h4>Security Architecture</h4><ul><li>Specified production hardening blueprint migrating cleartext MQTT 1883 to MQTTS/TLS 8883 with X.509 device certificates, per-topic ACLs, and VLAN isolation.</li></ul>
+            </div></details>
+          </article>
           <article class="project-card" data-category="security" aria-labelledby="snort-title">
             <span class="anchor" id="academic-labs" aria-hidden="true"></span>
             <div class="project-meta"><span class="category">Security</span><span>PFA · 2025–2026</span></div>
